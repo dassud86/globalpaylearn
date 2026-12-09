@@ -1,187 +1,134 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Global Pay Training | Blockchain Education</title>
-  <meta name="description" content="Global Pay Training provides educational resources and practical blockchain training.">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, sans-serif;
-      color: #18352f;
-      background: #f6faf8;
-      line-height: 1.6;
-    }
-    header {
-      background: #087f60;
-      color: white;
-      padding: 22px 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 46px; height: 46px; border-radius: 50%;
-      background: white; color: #087f60;
-      display: grid; place-items: center;
-      font-size: 29px; font-weight: bold;
-    }
-    header h2 { font-size: 21px; }
-    nav a {
-      color: white; text-decoration: none;
-      margin-left: 22px; font-size: 14px;
-    }
-    .hero {
-      padding: 90px 8%;
-      text-align: center;
-      background: linear-gradient(135deg, #e3f6ed, #ffffff);
-    }
-    .hero .tag {
-      color: #087f60; font-weight: bold;
-      letter-spacing: 2px; font-size: 13px;
-    }
-    .hero h1 {
-      font-size: clamp(34px, 5vw, 54px);
-      line-height: 1.15; margin: 20px auto;
-      max-width: 850px;
-    }
-    .hero p {
-      max-width: 700px; margin: 0 auto;
-      color: #5c716b; font-size: 17px;
-    }
-    .section { padding: 65px 8%; text-align: center; }
-    .section h2 { font-size: 30px; margin-bottom: 15px; }
-    .section-intro {
-      color: #63766f; max-width: 700px;
-      margin: 0 auto 35px;
-    }
-    .cards {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px; max-width: 1100px; margin: auto;
-    }
-    .card {
-      background: white; padding: 28px;
-      border-radius: 14px; text-align: left;
-      border: 1px solid #e3eee8;
-      box-shadow: 0 5px 18px rgba(0,0,0,.04);
-    }
-    .card h3 { color: #087f60; margin-bottom: 10px; }
-    .card p { color: #63766f; font-size: 15px; }
-    .notice {
-      background: #fff8e8; border: 1px solid #f0dfb5;
-      padding: 25px; border-radius: 12px;
-      max-width: 900px; margin: 25px auto;
-      text-align: left; color: #66532a;
-    }
-    footer {
-      background: #123d32; color: #dcebe5;
-      text-align: center; padding: 30px 8%;
-      font-size: 14px;
-    }
-    @media(max-width:600px) {
-      header { justify-content: center; text-align: center; }
-      nav a { margin: 0 8px; }
-      .hero { padding: 65px 7%; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Pay | GPTUSD Classroom Portal</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#172338;--line:#2b3b52;--green:#18c58b;--muted:#a9b7c9;--white:#f5f8fc}
+*{box-sizing:border-box}body{margin:0;padding:22px;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:520px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:750;letter-spacing:.2px}.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;margin:14px 0}
+.token{display:flex;gap:13px;align-items:center}.logo{width:54px;height:54px;object-fit:contain;border-radius:50%;background:#fff}.name{font-size:19px;font-weight:750}.sub,.muted{color:var(--muted);font-size:12px}.rate{color:var(--green);font-size:12px;margin-top:6px}
+.balance{margin-top:18px;padding:16px;border-radius:12px;background:#0c1728}.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}.amount{font-size:31px;font-weight:800;margin:5px 0}.value{color:var(--green);font-weight:650}
+.address{overflow-wrap:anywhere;font-size:12px;color:var(--muted);margin-top:12px}
+label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input{width:100%;padding:13px;background:#0c1728;border:1px solid var(--line);border-radius:10px;color:white;font-size:15px}button{border:0;border-radius:11px;padding:13px 16px;background:var(--green);color:#062218;font-weight:750;font-size:14px;cursor:pointer;width:100%;margin-top:12px}button.secondary{background:#31445e;color:white}button:disabled{opacity:.45;cursor:not-allowed}
+.status{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin-top:12px;padding:10px;border-radius:9px;background:#0c1728;color:var(--muted)}.status.error{color:#ffaaa8}.status.ok{color:#83efc4}
+.small{font-size:11px;color:var(--muted);line-height:1.55;text-align:center;margin:18px 4px}
+</style>
 </head>
 <body>
-
-<header>
-  <div class="brand">
-    <div class="logo">T</div>
-    <h2>GLOBAL PAY TRAINING</h2>
-  </div>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#programs">Training</a>
-    <a href="#notice">Token Notice</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <div class="tag">BLOCKCHAIN EDUCATION & TRAINING</div>
-  <h1>Learn Blockchain.<br>Understand Digital Assets.</h1>
-  <p>
-    Global Pay Training is an educational initiative focused on
-    blockchain technology, digital asset concepts and practical
-    learning experiences.
-  </p>
-</section>
-
-<section class="section" id="about">
-  <h2>About Global Pay</h2>
-  <p class="section-intro">
-    Our objective is to make blockchain concepts easier to understand
-    through structured learning and practical demonstrations.
-  </p>
-  <div class="cards">
-    <div class="card">
-      <h3>Blockchain Learning</h3>
-      <p>Understand blockchain networks, wallets, transactions and token standards.</p>
+<main>
+  <div class="top"><div class="brand">GLOBAL PAY · CLASSROOM</div><div class="pill" id="connection">Wallet not connected</div></div>
+  <section class="card">
+    <div class="token">
+      <img class="logo" src="logo.png" alt="Global Pay logo" onerror="this.style.display='none'">
+      <div><div class="name">Global Pay USD <span class="muted">(GPTUSD)</span></div><div class="sub">TRON · TRC20</div><div class="rate">Training reference: $1.00 USD · ₹85.00 INR per GPTUSD</div></div>
     </div>
-    <div class="card">
-      <h3>Practical Demonstrations</h3>
-      <p>Explore educational demonstrations of digital asset transfers and wallet operations.</p>
+    <div class="balance">
+      <div class="label">Connected wallet balance</div>
+      <div class="amount"><span id="balance">—</span> <span style="font-size:14px;color:var(--muted)">GPTUSD</span></div>
+      <div class="value">Reference value: $<span id="usd">—</span> · ₹<span id="inr">—</span></div>
     </div>
-    <div class="card">
-      <h3>Digital Awareness</h3>
-      <p>Learn about wallet security, transaction verification and responsible digital asset use.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="programs">
-  <h2>Our Training Focus</h2>
-  <p class="section-intro">
-    Educational topics designed to build practical understanding
-    of blockchain technology.
-  </p>
-  <div class="cards">
-    <div class="card">
-      <h3>TRON Network</h3>
-      <p>Introduction to the TRON blockchain and TRC20 token standard.</p>
-    </div>
-    <div class="card">
-      <h3>Digital Wallets</h3>
-      <p>Wallet setup, address awareness and safe transaction practices.</p>
-    </div>
-    <div class="card">
-      <h3>Smart Contracts</h3>
-      <p>Basic concepts of token contracts and blockchain verification.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="notice">
-  <h2>Important Token Information</h2>
-  <div class="notice">
-    <strong>Educational Token Disclosure</strong>
-    <p>
-      GPTUSD (Global Pay Training USD) is a training and demonstration
-      token created for educational purposes. It is not genuine Tether
-      USD (USDT), is not issued or endorsed by Tether, is not backed
-      by US dollars and is not redeemable for cash. It has no promised
-      or guaranteed monetary value.
-    </p>
-    <p>
-      This token is intended for educational demonstrations only.
-      It should not be represented as a payment instrument or
-      investment product.
-    </p>
-  </div>
-</section>
-
-<footer>
-  <p><strong>GLOBAL PAY TRAINING</strong></p>
-  <p>Blockchain Education & Practical Learning</p>
-  <p>© 2026 Global Pay Training. All rights reserved.</p>
-</footer>
-
+    <div class="address" id="walletAddress">Connect your wallet to read its balance.</div>
+    <button id="connectBtn">Connect wallet</button>
+    <button id="refreshBtn" class="secondary" disabled>Refresh balance</button>
+  </section>
+  <section class="card">
+    <div style="font-weight:750">Send GPTUSD</div>
+    <div class="muted">A transaction is sent only after your wallet displays its confirmation request.</div>
+    <label for="recipient">Recipient TRON address</label>
+    <input id="recipient" autocomplete="off" placeholder="T...">
+    <label for="amount">Amount (GPTUSD)</label>
+    <input id="amount" type="number" min="0.000001" step="0.000001" placeholder="e.g. 1.5">
+    <div class="rate" id="preview">Reference value: $0.00 · ₹0.00</div>
+    <button id="sendBtn" disabled>Review transfer in wallet</button>
+    <div id="status" class="status">Waiting for wallet connection.</div>
+  </section>
+  <div class="small">Contract: TMePW1xgo5SGzagD4NcQwmjZBHtbckK2ew<br>Training reference values are displayed for classroom calculations only.</div>
+</main>
+<script>
+'use strict';
+const CONTRACT_ADDRESS='TMePW1xgo5SGzagD4NcQwmjZBHtbckK2ew';
+const DECIMALS=6, USD_RATE=1, INR_RATE=85;
+let tronWeb=null, contract=null, account='';
+const $=id=>document.getElementById(id);
+function status(message,type=''){ $('status').textContent=message; $('status').className='status '+type; }
+function formatUnits(raw, decimals=6){
+  const s=String(raw); if(!/^\d+$/.test(s)) throw new Error('Unexpected token balance response.');
+  const padded=s.padStart(decimals+1,'0'), whole=padded.slice(0,-decimals), frac=padded.slice(-decimals).replace(/0+$/,'');
+  return whole.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(frac?'.'+frac:'');
+}
+function parseUnits(value){
+  const v=String(value).trim();
+  if(!/^(?:\d+)(?:\.\d{1,6})?$/.test(v)) throw new Error('Enter a positive amount with up to 6 decimal places.');
+  const [whole,frac='']=v.split('.');
+  const raw=BigInt(whole)*1000000n+BigInt((frac+'000000').slice(0,6));
+  if(raw<=0n) throw new Error('Amount must be greater than zero.');
+  return raw.toString();
+}
+function findProvider(){
+  if(window.tronWeb && window.tronWeb.defaultAddress) return window.tronWeb;
+  if(window.tronLink && window.tronLink.tronWeb) return window.tronLink.tronWeb;
+  return null;
+}
+async function connect(){
+  try{
+    status('Checking for a TRON wallet provider…');
+    if(window.tronLink && typeof window.tronLink.request==='function'){
+      try{ await window.tronLink.request({method:'tron_requestAccounts'}); }catch(e){}
+    }
+    tronWeb=findProvider();
+    if(!tronWeb){ $('connection').textContent='Wallet provider not detected'; status('No compatible TRON provider was detected in this browser. Open this HTTPS page inside a TRON-enabled wallet browser, then try again.','error'); return; }
+    account=tronWeb.defaultAddress && tronWeb.defaultAddress.base58;
+    if(!account){status('Wallet provider found, but no account is currently exposed. Unlock/connect the wallet and try again.','error');return;}
+    if(typeof tronWeb.isAddress==='function' && !tronWeb.isAddress(CONTRACT_ADDRESS)) throw new Error('Configured contract address is invalid.');
+    contract=await tronWeb.contract().at(CONTRACT_ADDRESS);
+    $('connection').textContent='Wallet connected';
+    $('walletAddress').textContent=account;
+    $('connectBtn').textContent='Reconnect wallet';
+    $('refreshBtn').disabled=false; $('sendBtn').disabled=false;
+    await refreshBalance();
+    status('Wallet connected. Confirm the network shown in your wallet is TRON Mainnet before making any transaction.','ok');
+  }catch(e){status('Connection error: '+(e.message||e),'error');}
+}
+async function refreshBalance(){
+  if(!contract||!account)return;
+  try{
+    const raw=await contract.balanceOf(account).call();
+    const formatted=formatUnits(raw.toString());
+    const numeric=Number(raw.toString())/1e6;
+    $('balance').textContent=formatted;
+    $('usd').textContent=(numeric*USD_RATE).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    $('inr').textContent=(numeric*INR_RATE).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }catch(e){status('Could not read token balance: '+(e.message||e),'error');}
+}
+function preview(){
+  const n=Number($('amount').value)||0;
+  $('preview').textContent='Reference value: $'+(n*USD_RATE).toFixed(2)+' · ₹'+(n*INR_RATE).toFixed(2);
+}
+async function send(){
+  try{
+    if(!tronWeb||!contract||!account) throw new Error('Connect your wallet first.');
+    const to=$('recipient').value.trim(), raw=parseUnits($('amount').value);
+    if(!tronWeb.isAddress(to)) throw new Error('Enter a valid TRON address.');
+    if(to===account) throw new Error('Recipient is the connected wallet address.');
+    $('sendBtn').disabled=true; status('Requesting wallet confirmation…');
+    const txid=await contract.transfer(to,raw).send({feeLimit:100000000});
+    status('Transaction submitted. Transaction ID: '+txid,'ok');
+    $('amount').value=''; preview();
+    setTimeout(refreshBalance,5000);
+  }catch(e){status('Transfer was not completed: '+(e.message||e),'error');}
+  finally{$('sendBtn').disabled=!contract;}
+}
+$('connectBtn').addEventListener('click',connect);
+$('refreshBtn').addEventListener('click',refreshBalance);
+$('sendBtn').addEventListener('click',send);
+$('amount').addEventListener('input',preview);
+window.addEventListener('load',()=>{
+  // Do not assume provider injection. Detect it briefly, then let the user press Connect.
+  let tries=0; const timer=setInterval(()=>{tries++; if(findProvider()){clearInterval(timer); $('connection').textContent='Wallet provider detected';} if(tries>=12)clearInterval(timer);},500);
+});
+</script>
 </body>
 </html>
