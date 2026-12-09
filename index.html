@@ -23,7 +23,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input{wi
   <section class="card">
     <div class="token">
       <img class="logo" src="logo.png" alt="Global Pay logo" onerror="this.style.display='none'">
-      <div><div class="name">Global Pay USD <span class="muted">(GPTUSD)</span></div><div class="sub">TRON · TRC20</div><div class="rate">Training reference: $1.00 USD · ₹85.00 INR per GPTUSD</div></div>
+      <div><div class="name">Global Pay USD <span class="muted">(GPTUSD)</span></div><div class="sub">TRON · TRC20</div><div class="rate">Training reference: $1.00 USD · ₹92.50 INR per GPTUSD</div></div>
     </div>
     <div class="balance">
       <div class="label">Connected wallet balance</div>
@@ -50,7 +50,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}input{wi
 <script>
 'use strict';
 const CONTRACT_ADDRESS='TMePW1xgo5SGzagD4NcQwmjZBHtbckK2ew';
-const DECIMALS=6, USD_RATE=1, INR_RATE=85;
+const DECIMALS=6, USD_RATE=1, INR_RATE=92.50;
 let tronWeb=null, contract=null, account='';
 const $=id=>document.getElementById(id);
 function status(message,type=''){ $('status').textContent=message; $('status').className='status '+type; }
